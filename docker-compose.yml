@@ -35,4 +35,5 @@ services:
     
     volumes:
       - ./certs:/etc/nginx/certs:ro
-      - ./frontend/green_laika_frontend/dist/green_laika_frontend/browser:/usr/share/nginx/html
+      - ./frontend/green_laika_frontend/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./frontend/green_laika_frontend/dist/green_laika_frontend:/usr/share/nginx/html
