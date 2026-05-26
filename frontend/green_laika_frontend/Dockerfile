@@ -8,8 +8,6 @@ COPY . .
 RUN npm run build
 
 
-
-
 # Stage 2: Prepare Nginx to Serve Static Files
 # =========================================
 FROM nginxinc/nginx-unprivileged:alpine3.22 AS runner

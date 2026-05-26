@@ -1,0 +1,38 @@
+services:
+  # Backend
+  backend:
+    build: ./backend/green_laika_backend
+    container_name: green_laika_backend
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+
+# 3. LE COMPILATEUR AUTOMATIQUE (Il tourne tout seul en tâche de fond)
+  frontend-compiler:
+    image: node:24.12.0-alpine
+    container_name: green_laika_compiler
+    working_dir: /app
+    volumes:
+      # On partage tout ton projet avec ce conteneur
+      - ./frontend/green_laika_frontend:/app
+    # C'est ICI qu'on automatise le --watch ! 
+    command: sh -c "npm install && npm run build -- --watch --configuration development"
+    restart: unless-stopped
+
+  # Frontend
+  frontend:
+    build: ./frontend/green_laika_frontend 
+    container_name: green_laika_frontend
+    ports:
+      - "82:8080" 
+      - "4443:8443"
+    depends_on:
+      - backend 
+      - frontend-compiler
+    restart: unless-stopped
+
+    
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
+      - ./frontend/green_laika_frontend/dist/green_laika_frontend/browser:/usr/share/nginx/html
